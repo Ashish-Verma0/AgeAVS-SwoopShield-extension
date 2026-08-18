@@ -1,0 +1,35 @@
+{
+  "manifest_version": 3,
+  "name": "AVSAge-SwoopShield",
+  "version": "1.13.9",
+  "description": "CRM masking extension with phone, job ID, case ID, USAA and State Farm claim number search controls",
+  "author": "Ashish Verma (averma@arise.com)",
+  "permissions": ["scripting", "tabs"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "host_permissions": [
+    "https://app.joinswoop.com/*",
+    "http://localhost:3000/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "https://app.joinswoop.com/",
+        "https://app.joinswoop.com/dashboard*",
+        "https://app.joinswoop.com/partner/dispatch*",
+        "https://app.joinswoop.com/dispatch*",
+        "https://app.joinswoop.com/partner/tasks*",
+        "https://app.joinswoop.com/tasks*",
+        "https://app.joinswoop.com/partner/reviews*",
+        "https://app.joinswoop.com/reviews*",
+        "http://localhost:3000/*"
+      ],
+      "js": ["content.js"],
+      "run_at": "document_end"
+    }
+  ],
+  "icons": {
+    "16": "icon16.png"
+  }
+}
