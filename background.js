@@ -8,7 +8,8 @@ const MATCH_PREFIXES = [
 const TARGET_IDS = [
   'dashboardTable-Drafts', 'dashboardTable-Scheduled', 'dashboardTable-Pending',
   'dashboardTable-InProgress', 'dashboardTable-Escalations',
-  'dashboardTable-Monitoring', 'dashboardTable-Done'
+  'dashboardTable-Monitoring', 'dashboardTable-Done',
+  'dashboardTable-Actions-Open', 'dashboardTable-Tasks-Open'
 ];
 
 function isMatchingUrl(url) {
@@ -26,7 +27,8 @@ function preHideFunc() {
   const ids = [
     'dashboardTable-Drafts', 'dashboardTable-Scheduled', 'dashboardTable-Pending',
     'dashboardTable-InProgress', 'dashboardTable-Escalations',
-    'dashboardTable-Monitoring', 'dashboardTable-Done'
+    'dashboardTable-Monitoring', 'dashboardTable-Done',
+    'dashboardTable-Actions-Open', 'dashboardTable-Tasks-Open'
   ];
   const css = ids.map(id => '#' + id).join(',') + '{display:none!important}';
   const style = document.createElement('style');

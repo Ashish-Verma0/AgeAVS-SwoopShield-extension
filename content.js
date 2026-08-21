@@ -16,7 +16,8 @@
     document.querySelectorAll(
       '#dashboardTable-Drafts,#dashboardTable-Scheduled,#dashboardTable-Pending,' +
       '#dashboardTable-InProgress,#dashboardTable-Escalations,' +
-      '#dashboardTable-Monitoring,#dashboardTable-Done'
+      '#dashboardTable-Monitoring,#dashboardTable-Done,' +
+      '#dashboardTable-Actions-Open,#dashboardTable-Tasks-Open'
     ).forEach(el => { el.style.display = 'none'; });
     return;
   }
@@ -45,7 +46,9 @@
     'dashboardTable-InProgress',
     'dashboardTable-Escalations',
     'dashboardTable-Monitoring',
-    'dashboardTable-Done'
+    'dashboardTable-Done',
+    'dashboardTable-Actions-Open',
+    'dashboardTable-Tasks-Open' // legacy Tasks tab
   ];
 
   // Inject a CSS style block immediately so dashboard tables are hidden BEFORE
@@ -142,12 +145,12 @@
       return { type: 'job', value: jobLabelMatch[1] };
     }
 
-    const caseLabelMatch = normalized.match(/\bcase\s*id\b\s*[:#-]?\s*(C\d{8})\b/i);
+    const caseLabelMatch = normalized.match(/\bcase\s*id\b\s*[:#-]?\s*(C\d{9})\b/i);
     if (caseLabelMatch) {
       return { type: 'case', value: caseLabelMatch[1].toUpperCase() };
     }
 
-    if (/^C\d{8}$/i.test(normalized)) {
+    if (/^C\d{9}$/i.test(normalized)) {
       return { type: 'case', value: normalized.toUpperCase() };
     }
 
@@ -375,7 +378,8 @@
    * optional /partner/ prefix so that e.g.:
    *   /partner/dispatch          → "dispatch"
    *   /partner/dispatch/job/123  → "dispatch"
-   *   /partner/tasks             → "tasks"
+   *   /partner/actions           → "actions"
+   *   /partner/tasks             → "tasks" (legacy)
    *   /dispatch                  → "dispatch"
    */
   function getPathSection(href) {
@@ -388,7 +392,7 @@
   // Pages where the extension actively hides/filters data.
   // ALL other Swoop pages (case detail, settings, profile, etc.) are passive —
   // the extension must not hide or interfere with anything on those pages.
-  const ACTIVE_SECTIONS = new Set(['dispatch', 'tasks', 'reviews', 'dashboard']);
+  const ACTIVE_SECTIONS = new Set(['dispatch', 'tasks', 'actions', 'reviews', 'dashboard']);
 
   function isActiveSectionUrl(href) {
     const section = getPathSection(href);
@@ -614,7 +618,7 @@
         hideDivs();
       } else if (isActiveSectionUrl(location.href)) {
         // Only touch non-dashboard rows on known active sections
-        // (dispatch, tasks etc.) to avoid interfering with case-detail pages.
+        // (dispatch, actions etc.) to avoid interfering with case-detail pages.
         resetNonDashboardRows();
         hideNonDashboardRows();
       } else {
@@ -741,7 +745,7 @@
       }
 
       // ── True section change between two ACTIVE pages ──────────────────────
-      // e.g. dispatch → tasks, dispatch → reviews
+      // e.g. dispatch → actions, dispatch → reviews
       SHIELD_LOG('nav', `ACTIVE section change "${oldSection}" → "${newSection}" — full reset`);
       lastAppliedCriteriaKey = null;
       lastFilterFoundMatches = false;
@@ -849,5 +853,5 @@
     initialize();
   }
 
-  console.log('AVSAge-SwoopShield v1.13.9 loaded — USAA & State Farm claim number search support added');
+  console.log('AVSAge-SwoopShield v1.14.0 loaded — Actions tab support (dashboardTable-Actions-Open)');
 })();
